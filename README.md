@@ -22,7 +22,13 @@ Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 ## Additional Lean checks
 
-Lean now checks the large-block collision deduction given the missing-cylinder input, and the simultaneous substitution estimates with noncommuting rotations. The geometric input and final dimension argument remain outside Lean. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+Lean now checks the large-block collision deduction given the missing-cylinder input, and the simultaneous substitution estimates with noncommuting rotations. This first supplement leaves the geometric input to the later proof. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
+## Further Lean results
+
+Lean proves Lemma 4, the uniform collision estimate, and reduces the embedding theorem to the selection of synchronized substitutions. That selection and the smooth-intersection dimension bound remain open in Lean.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
 
 ## Provenance
 

@@ -1,0 +1,51 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking supplement/Collisions.lean
+'Delayed.Collision.block_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delayed.Collision.short_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delayed.Collision.short_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Similarities.lean
+Checking extension/Quadrics.lean
+'Delayed.System.quad_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/SphereBlocks.lean
+'Delayed.System.sphere_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delayed.System.sphere_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Substitutions.lean
+'Delayed.Plan.all_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/AffineParents.lean
+'Delayed.System.parent_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/RationalCone.lean
+'Delayed.Cone.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Products.lean
+'Delayed.System.product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Chains.lean
+Checking extension/BinaryReduction.lean
+'Delayed.System.binary_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Normalize.lean
+'Delayed.System.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Multiplicity.lean
+'Delayed.System.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/RareVisits.lean
+'Delayed.System.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/PrefixTree.lean
+'Delayed.System.Tree.scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Classes.lean
+'Delayed.System.Tree.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Hull.lean
+'Delayed.System.onHull_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/SubsetChain.lean
+'Delayed.System.chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delayed.System.no_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ScaleChoice.lean
+'Delayed.System.no_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/WordGeometry.lean
+'Delayed.System.separated_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Nonconcentration.lean
+'Delayed.System.tail_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Schedule.lean
+Checking extension/Realization.lean
+'Delayed.System.Tree.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/UniformCollisions.lean
+'Delayed.System.lemma_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Rigidity.lean
+'Delayed.System.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delayed.System.rigidity_of_synchronization' depends on axioms: [propext, Classical.choice, Quot.sound]

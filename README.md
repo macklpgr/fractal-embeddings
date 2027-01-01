@@ -1,16 +1,28 @@
 # Affine embeddings of self-similar sets by delayed substitutions
 
-Mack Grenfell · 31 December 2026 · Preprint
+Mack Grenfell · 1 January 2027 · Preprint
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Version 1.0.0](https://github.com/macklpgr/fractal-embeddings/releases/tag/v1.0.0)
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [v1.0.1](https://github.com/macklpgr/fractal-embeddings/releases/tag/v1.0.1)
 
-Let a nonconstant affine image of a self-similar set X lie in a strongly separated self-similar set Y. We prove that some positive integer power of each defining contraction ratio of X is a product of defining ratios of Y. The dimensions and rotations are arbitrary, and X need not satisfy a separation condition. This proves the Feng–Huang–Rao embedding conjecture for strongly separated targets. The proof arranges changes in disjoint blocks of an address so that their effects have comparable size at one later scale. We also deduce a strict Assouad dimension bound for smooth intersections under an arithmetic obstruction.
+Let a nonconstant affine image of a self-similar set X lie in a strongly separated self-similar set Y. We prove that some positive integer power of each defining contraction ratio of X is a product of defining ratios of Y. The dimensions and rotations are arbitrary, and X need not satisfy a separation condition. This proves the [Feng–Huang–Rao conjecture](https://arxiv.org/abs/1406.5318) for strongly separated targets. The proof arranges changes in disjoint blocks of an address so that their effects have comparable size at one later scale.
+
+If the ratio condition fails for some generator and X is nonsingleton and satisfies the open set condition, then for every $C^1$ map $F$ and each fixed $a>0$ the set $\{x\in X:F(x)\in Y,\ \|DF(x)\|\ge a\}$ has Assouad dimension strictly below $\dim_{\rm H}X$. The derivative is taken along the affine hull of X.
+
+## Changes since [v1.0.0](https://github.com/macklpgr/fractal-embeddings/releases/tag/v1.0.0)
+
+Clarifies the uniform collision estimate, the simultaneous substitutions and the hypotheses for smooth intersections. Expands the comparison with earlier embedding and slicing theorems.
 
 ## Scope and verification
 
-The target satisfies strong separation. General totally disconnected targets with overlaps are outside the theorem. For review, start with the large-length bound on coincident maps in Lemma 4 and the simultaneous substitutions in Section 5. The proof relies on exact agreement of block ratios and only approximate agreement of orthogonal parts. Lean 4.37.1 verifies the finite selection of separated blocks within a single layer of Lemma 6, including the count with gap g. Run `cd lean && lean Packing.lean`. The remaining proof is written mathematics.
+The relation between logarithms has **nonnegative rational coefficients**. [Feng and Xiong](https://arxiv.org/abs/1609.05784) proved this for invertible embeddings into strongly separated targets of sufficiently small Hausdorff dimension. Theorem 1 also covers singular maps nonconstant on X. General totally disconnected targets with overlaps remain outside its scope.
+
+Lemma 4 gives a threshold uniform over prefixes at each sufficiently large fixed block length outside the exceptional neighbourhood. Section 5 uses exact agreement of block ratios and approximate agreement of orthogonal parts to justify simultaneous substitutions. Lean 4.37.1 verifies the finite selection of separated blocks within a single layer of Lemma 6, including the count with gap g. Run `cd lean && lean Packing.lean`.
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
+
+## Additional Lean checks
+
+Lean now checks the large-block collision deduction given the missing-cylinder input, and the simultaneous substitution estimates with noncommuting rotations. The geometric input and final dimension argument remain outside Lean. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
 
 ## Provenance
 

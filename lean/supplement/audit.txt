@@ -1,0 +1,7 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Substitutions.lean
+'Delayed.Plan.all_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Collisions.lean
+'Delayed.Collision.block_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delayed.Collision.short_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delayed.Collision.short_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]

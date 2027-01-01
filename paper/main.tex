@@ -1,0 +1,665 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Affine embeddings of self-similar sets by delayed substitutions},pdfauthor={Mack Grenfell},pdfsubject={Fractal geometry and geometric measure theory},linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Affine embeddings of self-similar sets}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{article}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{article}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\linespread{1.02}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Affine embeddings of self-similar sets\\by delayed substitutions\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+\vspace{13pt}
+\small\textbf{Abstract.}
+Let a nonconstant affine image of a self-similar set $X$ lie in a
+strongly separated self-similar set $Y$. We prove that some positive
+integer power of each defining contraction ratio of $X$ is a product
+of defining ratios of $Y$. The dimensions and rotations are arbitrary,
+and $X$ need not satisfy a separation condition. This proves the
+Feng--Huang--Rao embedding conjecture for strongly separated targets.
+The proof arranges changes in disjoint blocks of an address so that
+their effects have comparable size at one later scale. We also deduce
+a strict Assouad dimension bound for smooth intersections under an
+arithmetic obstruction.\par
+\endgroup
+
+\section{The arithmetic of an embedding}
+
+Consider finite families of contracting similarities
+\[
+ f_i(x)=\alpha_i U_i x+t_i \quad(i\in I),\qquad
+ g_j(y)=\beta_j V_j y+c_j \quad(j\in J)
+\]
+on $\R^d$ and $\R^p$, respectively. The ratios lie in $(0,1)$ and
+the matrices are orthogonal. Let $X=\bigcup_i f_i X$ and
+$Y=\bigcup_j g_j Y$ be their nonempty compact attractors. Write
+$f_u=f_{u_1}\circ\cdots\circ f_{u_n}$ and
+$\alpha_u=\prod_{k=1}^n\alpha_{u_k}$, and similarly for $g_v$ and
+$\beta_v$. The empty word gives the identity and ratio one.
+
+\begin{theorem}\label{main}
+Suppose the sets $g_jY$ are pairwise disjoint. If $F$ is affine,
+$F(X)\subset Y$ and $F(X)$ contains at least two points, then for each
+$i\in I$ there are an integer $m\ge1$ and a nonempty word $v$ over $J$
+such that
+\begin{equation}\label{arith}
+                    \alpha_i^m=\beta_v .
+\end{equation}
+\end{theorem}
+
+Equivalently, each $\log\alpha_i$ is a linear combination of the
+$\log\beta_j$ with nonnegative rational coefficients.
+Feng, Huang and Rao \cite[Conjecture~1.2]{FHR} proposed this condition
+for affine embeddings of totally disconnected self-similar sets.
+We require strong separation of the target. The question for general
+totally disconnected targets is still open here. Theorem~\ref{main}
+also applies to projections that are nonconstant on $X$.
+
+On the line, Algom, Hochman and Wu \cite[Conjecture~1.1]{AHW} ask for
+membership of each source logarithm in the rational span of the target
+logarithms for strongly separated systems. They prove this, in
+particular, for algebraic contraction ratios and under a more general
+Diophantine condition. Theorem~\ref{main} answers their question
+without an arithmetic hypothesis. For instance, a strongly separated
+target with ratios $1/3$ and $1/5$ cannot contain a nonconstant affine
+image of a self-similar set with a defining ratio $3/5$. Rational span
+alone gives no obstruction in this example.
+
+\topic{Idea of the proof}
+We normalize an embedding along a random source address, in the spirit
+of \cite{AHW}. At a given time we can replace the next block of source
+letters and change the corresponding target word. We only allow
+replacements preserving the target contraction ratio. If the arithmetic
+conclusion fails, we find many possible orders of magnitude for the
+effect of such a change on the normalized map.
+
+A tiny change made now grows under later normalizations. We assign
+each change a later time when it reaches a prescribed size. The main
+counting step finds many disjoint blocks with the same assigned time.
+There is no need to estimate the longest delay as a function of block
+length. This use of contributions from widely separated earlier stages
+was suggested by the multiscale argument of Kittle and Kogler
+\cite{KK}. Here strong separation lets us carry out \emph{every subset}
+of the chosen changes. The resulting points in $Y$ form a chain that
+crosses a long distance in uniformly small steps, which strong
+separation forbids.
+
+\section{A binary source and normalized maps}\label{binary}
+
+We first treat the case of two source similarities $f_0,f_1$ of the
+same ratio $\alpha$ with a nonsingleton attractor. We prove
+\begin{equation}\label{binary-conclusion}
+               \alpha^m=\beta_v\quad\text{for some }m\ge1
+                        \text{ and }v\ne\varnothing .
+\end{equation}
+We work in the affine hull of $X$, identified isometrically with
+$\R^d$. Each source similarity maps this hull onto itself, by
+inclusion and equality of dimensions. Write $F(x)=Ax+b$, so
+$\norm{A}>0$ in operator norm. Assume for a contradiction that
+\eqref{binary-conclusion} fails.
+
+Let $\Delta$ be the minimum distance between distinct first-level
+pieces of $Y$. There are at least two pieces since $F(X)$ is
+nonsingleton, and $\Delta>0$. Put
+$\rho=\min_j\beta_j$ and $\tau=\max_j\beta_j<1$.
+For $0<r<1$ stop each address at its first prefix $v$ with
+$\beta_v\le r$. Then $\rho r<\beta_v\le r$. Two distinct stopped
+pieces have distance greater than $\Delta r$, since their common prefix
+has ratio greater than $r$. Also, for \emph{any} word $w$, a point
+of $g_wY$ and a point of $Y\setminus g_wY$ have distance at least
+$\Delta\beta_w$.
+
+Fix $C>0$ with $C\Delta>\norm{A}\diam X$ and an integer $i_0$ with
+$C\alpha^{i_0}<1$. For a binary address $\xi$ let $\xi|i$ denote its
+first $i$ symbols. For each $i\ge i_0$, the set $Ff_{\xi|i}X$ lies
+in a unique piece $g_{v_i}Y$ stopped at $C\alpha^i$, by the diameter
+bound above. The words $v_i$ are nested, with repetitions allowed.
+In particular $v_i$ depends only on $\xi|i$. Put
+\[
+ F_i=g_{v_i}^{-1}Ff_{\xi|i},\qquad
+ a_i=\norm{DF_i}=\norm{A}\alpha^i/\beta_{v_i}.
+\]
+Here and below juxtaposition of maps means composition.
+The numbers $a_i$ lie between $\norm{A}/C$ and
+$\norm{A}/(\rho C)$. For $i_0\le k\le t$, denote by
+$\beta_{k,t}$ and $V_{k,t}$ the ratio and orthogonal part of
+the target suffix from $v_k$ to $v_t$. We have
+\begin{equation}\label{ratio}
+      \rho\alpha^{t-k}\le\beta_{k,t}\le\rho^{-1}\alpha^{t-k}.
+\end{equation}
+In particular all possible suffixes for $t-k=n$ have length at most
+$C_0(n+1)$ for a fixed $C_0$, since a word of length $l$ has ratio
+at most $\tau^l$.
+
+\begin{lemma}\label{rare}
+For any finite set $S\subset\R$ there is an open neighbourhood $U$
+of $S$ such that, along every address, at most $N/4+O_S(1)$ of the
+times $i_0\le i<i_0+N$ have $a_i\in U$.
+\end{lemma}
+\begin{proof}
+Choose $L>4|S|$. For $1\le t-i\le L$, the quotients
+$a_t/a_i=\alpha^{t-i}/\beta_{i,t}$ lie in a fixed finite set
+avoiding one, by our contradiction hypothesis. This also holds for
+an empty suffix, since $\alpha<1$. The lower bound on $a_i$ now
+gives a uniform positive lower bound on $|a_t-a_i|$ for these gaps.
+Take intervals about the points of $S$ of smaller diameter. Each
+interval receives at most one visit in any $L$ consecutive times.
+\end{proof}
+
+Equip the vector space of affine maps $D\colon\R^d\to\R^p$ with
+$\norm{D}_X=\max_{x\in X}|D(x)|$. This is a norm because $X$ spans
+affinely. All $F_i$ lie in the compact set of affine maps taking $X$
+into $Y$. By equivalence of norms there is a constant $C_1$ such that
+$\Lip(D)\le C_1\norm D_X$. For the probability $\mu$ on $X$ given by
+independent fair binary symbols there is a $p_0>0$ such that
+\begin{equation}\label{noncon}
+    \mu\{x:|D(x)|\ge\tfrac12\norm D_X\}\ge p_0
+                    \qquad\text{for every affine }D.
+\end{equation}
+Indeed the inequality inside the braces holds on a ball of fixed
+radius about any maximizer in $X$, intersected with $X$. Such balls
+have uniformly positive mass by full support and compactness.
+
+\section{How many sizes of change are possible?}
+
+\subsection{Coincidences of normalized maps}
+
+Fix $x_0\in X$. We use a bound on the number of points $f_u x_0$
+that can lie on a quadric, counting addresses with multiplicities.
+
+\begin{lemma}\label{quadric}
+There is a $\kappa\in(0,1)$ such that, for every sufficiently large
+$n$ and every nonzero real polynomial $P$ on $\R^d$ of degree at most
+two,
+\[
+       \#\{u\in\{0,1\}^n:P(f_u x_0)=0\}\le 2^{(1-\kappa)n}.
+\]
+\end{lemma}
+\begin{proof}
+First suppose $P$ vanishes on $X$. Fix $x\in X$ and take arbitrarily
+long words $u$ with $x\in f_u X$. The sets
+$\alpha^{-|u|}(f_u X-x)$ are isometric copies of $X$ containing the
+origin. A subsequence converges to an isometric copy of $X$, by
+compactness of the rotations and boundedness of the translations.
+Taylor expansion at $x$ shows that the linear functional $DP(x)$
+vanishes on this limiting copy. Indeed the remainder after division
+by $\alpha^{|u|}$ tends to zero uniformly. Thus $DP(x)=0$ by full
+affine span. Each partial derivative of $P$ is affine and vanishes
+on $X$, hence is identically zero. It follows that $P=0$.
+
+Consequently, for each polynomial with coefficient vector of norm
+one, some cylinder of $X$ misses its zero set. This holds on a
+neighbourhood of the coefficient vector by compactness of the
+cylinder. A finite subcover and refinement to a common level give
+an integer $q\ge1$ at which at least one cylinder is missed by the
+zero set of each nonzero polynomial. Apply this to $P\circ f_w$ at
+every prefix $w$, using invertibility of $f_w$. At most
+$2^n(1-2^{-q})^{\lfloor n/q\rfloor}$ words survive. This suffices.
+\end{proof}
+
+Fix a prefix $\xi|i$ and a block length $n$. For $u\in\{0,1\}^n$
+let $w(u)$ be the target suffix obtained by extending this prefix
+by $u$. Thus the normalized map after the extension is
+\[
+                    H_u=g_{w(u)}^{-1}F_i f_u .
+\]
+\begin{lemma}\label{multiplicity}
+For every sufficiently large $n$ there are a finite set $S_n$, a
+neighbourhood $U_n$ as in Lemma~\ref{rare}, and a $\delta_n>0$ with
+the following property. If $a_i\notin U_n$ and $\mathcal C$ is a
+set of extensions with the same target ratio $\beta_{w(u)}$, then
+\[
+   \diam\{H_u:u\in\mathcal C\}\le\delta_n
+       \quad\Longrightarrow\quad
+   |\mathcal C|\le 2^{(1-\kappa)n}.
+\]
+Here the diameter uses $\norm{\cdot}_X$ and $\kappa$ is as in
+Lemma~\ref{quadric}.
+\end{lemma}
+\begin{proof}
+Consider any list of more than $2^{(1-\kappa)n}$ distinct extensions
+$u$, each paired with one of the possible target words $w(u)$,
+all of ratio $\beta$. If affine maps $G,H$ satisfy
+$G f_u=g_{w(u)}H$ for this whole list, the linear part of $G$ is
+uniquely determined. In fact for a second solution $G',H'$ to the
+same list we have
+\[
+       |(G-G')(f_u x_0)|^2=\beta^2|(H-H')(x_0)|^2 .
+\]
+The right side is constant. By Lemma~\ref{quadric} the squared norm
+of $G-G'$ is constant on all of $\R^d$. The linear part of $G-G'$
+must vanish.
+
+There are only finitely many such lists, by the length bound on
+$w(u)$. Collect the resulting norms of linear parts in $S_n$ and
+take $U_n$ from Lemma~\ref{rare}. If no $\delta_n>0$ worked, we
+could fix a list and take a converging sequence of parents $F_i$
+outside the exclusion, with the diameters of the corresponding
+child maps tending to zero. The limit parent would yield a common
+child, but its linear part would have norm outside $U_n$.
+\end{proof}
+
+\subsection{Distance bins}
+
+Fix $\eta>0$. Partition the orthogonal group of $\R^p$ into finitely
+many sets of operator-norm diameter at most $\eta$. Group the
+extensions $u$ by the value of $\beta_{w(u)}$ and the part of the
+partition containing $V_{w(u)}$. There are at most
+\begin{equation}\label{classcount}
+                  C_\eta(C_0(n+1)+1)^{|J|}
+\end{equation}
+classes, since the ratio depends only on the letter counts in
+$w(u)$. We require exact agreement of ratios and only approximate
+agreement of rotations.
+
+Take $\xi$ with independent fair symbols. Write $x_e\in X$ for the
+point coded by the tail of $\xi$ after position $e$. Given the
+actual extension $u$ from $i$ to $e=i+n$, call an integer $l$
+\emph{available} if there is an extension $u'$ in the same class
+such that $d_e=H_{u'}-H_u$ satisfies
+\begin{equation}\label{avail}
+       \alpha^{l+1}<\norm{d_e}_X\le\alpha^l,\qquad
+        |d_e(x_e)|\ge\tfrac12\norm{d_e}_X .
+\end{equation}
+The map $d_e$ may depend on the bin $l$.
+
+\begin{lemma}\label{bins}
+There is a constant $c>0$ with the following property. Given $\eta>0$
+and any integer cutoff $L$, for every sufficiently large $n$ there
+exists a finite $D_n\ge L$ such that, conditionally on any prefix
+$\xi|i$ with $a_i\notin U_n$, the expected number of available $l$
+in $[L,D_n]$ is at least $cn$.
+\end{lemma}
+\begin{proof}
+In each class form a tree by splitting the child maps into clusters.
+Split a cluster of diameter $r>\delta_n$ into at most $B$ sets
+of diameter at most $r/2$, assigning each word to just one of them.
+A constant $B\ge2$ works by covering a unit ball of the finite-dimensional
+normed space by balls of radius $1/4$ and rescaling. Stop at diameter
+at most $\delta_n$. By Lemma~\ref{multiplicity} each leaf has at most
+$2^{(1-\kappa)n}$ words.
+
+Choose $\theta>0$ with $\theta\log_2 B<\kappa/2$. The number of words
+at leaf depth less than $\theta n$ is at most the product of
+\eqref{classcount}, $B^{\lceil\theta n\rceil}$ and $2^{(1-\kappa)n}$.
+For large $n$ this is less than $2^{n-1}$. Thus a uniform word has
+expected depth at least $\theta n/2$.
+
+At each internal ancestor of diameter $r$, one of the two points
+realizing its diameter lies at distance in $[r/2,r]$ from $H_u$.
+Charge that ancestor to the bin of the distance, as in the first
+part of \eqref{avail}. Each bin receives at most
+$2+\lceil\log_2(1/\alpha)\rceil$ charges, since diameters decrease
+at least geometrically by a factor of two. The distances used
+are greater than $\delta_n/2$ and at most $\diam Y$. Thus all the
+charged indices lie between a fixed lower bound and some finite
+$D_n$, with no dependence on the prefix. Discarding bins below
+$L$ removes only a bounded number for fixed $L$.
+
+For each remaining charged bin choose one witness using only the
+prefix and the block. Given these symbols, the independent tail has
+law $\mu$. By \eqref{noncon} the witness passes the second test in
+\eqref{avail} with probability at least $p_0$. Summing these
+probabilities gives the assertion. No independence between tests is
+required.
+\end{proof}
+
+\section{Synchronizing the substitutions}
+
+We want changes in many separated blocks to have comparable sizes
+at a single observation time $T$. A change made at the end $e$ of a
+block is magnified by $\beta_{e,T}^{-1}$, of order $\alpha^{e-T}$.
+Thus a bin $l$ at $e$ should be observed at $T=e+l-h$ to see an
+effect of order $\alpha^h$.
+
+\begin{lemma}\label{packing}
+Fix $\eta>0$ and positive integers $M,h,g$. There are an address
+$\xi$, a time $T$ and $M$ blocks $(i,e]$ with $i\ge i_0$, separated
+by gaps of at least $g$ symbols and ending by $T-g$, with the
+following property. For each block the bin $l=T-e+h$ is available.
+In particular its chosen change satisfies
+\begin{equation}\label{window}
+       \rho\alpha^{h+1}<\frac{\norm{d_e}_X}{\beta_{e,T}}
+                          \le\rho^{-1}\alpha^h .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $K$ so large that $cK/8>M$, with $c$ as in Lemma~\ref{bins}.
+Use that lemma to choose $K$ block lengths $n_j\ge g$ successively.
+Start with cutoff $L_1=h+g$. Once $n_j$ and its finite upper bound
+$D_{n_j}$ are fixed, choose
+\[
+                    L_{j+1}>D_{n_j}+n_j+g .
+\]
+Then choose $n_{j+1}$ sufficiently large for that cutoff. The
+construction permits arbitrarily large values of $D_{n_j}$.
+
+Consider all starts $i_0\le i<i_0+N$. For length $n_j$ skip a
+start if $a_i\in U_{n_j}$. For each remaining start and each
+available $l\in[L_j,D_{n_j}]$ assign weight $1/n_j$ to
+\begin{equation}\label{time}
+                         T=i+n_j+l-h .
+\end{equation}
+The exclusion depends only on the prefix. By
+Lemmas~\ref{rare} and~\ref{bins}, the expected total weight is at
+least $cKN/2$ for all sufficiently large $N$. Indeed for each $j$
+at least $3N/4-O_{n_j}(1)$ starts survive along every path, and the
+conditional expected contribution at a surviving start is at least
+$c$. All observation times lie in an interval of $N+O(1)$ integers
+because all the lengths and upper delay bounds were fixed before $N$.
+Some address and one time $T$ therefore receive weight at least
+$cK/4$.
+
+At this $T$ the blocks of length $n_j$ lie in the range
+\[
+               (T+h-D_{n_j}-n_j,\ T+h-L_j] .
+\]
+The ranges are separated by at least $g$ symbols and end by $T-g$.
+Within a range, each start has at most one contributing $l$ by
+\eqref{time}. Choose the leftmost remaining block and discard it and
+all following blocks that fail the gap condition with it. Each
+selection removes at most $n_j+g\le2n_j$ starts including itself,
+hence at most two units of weight. This yields at least $M$ blocks.
+Finally \eqref{window} follows from \eqref{avail}, \eqref{ratio}
+and \eqref{time}.
+\end{proof}
+
+\section{A chain in the target}
+
+Fix an arbitrarily large integer $M$. Set $\lambda=\rho\alpha/2$.
+Choose $h,g\ge1$ sufficiently large and $\eta>0$ sufficiently small
+that
+\begin{equation}\label{small}
+ M\rho^{-1}\alpha^h<\Delta,\qquad
+ M\rho^{-1}\big(M\eta+C_1\diam X\,\alpha^g\big)<\lambda/10 .
+\end{equation}
+Apply Lemma~\ref{packing}. Fix the address, the observation time $T$,
+the $M$ blocks and one witness for each. We will use all subsets of
+the substitutions so obtained. There is no resampling of the address
+in the rest of the proof.
+
+\subsection{Keeping every substitution inside the target}
+
+Divide the interval $(i_0,T]$ into the selected blocks and their
+intervening, initial and final gaps, omitting empty gaps. At each
+segment $(k,k']$ the reference source and target words are the
+original block of letters and the suffix from $v_k$ to $v_{k'}$.
+For a selected block we can instead use its witness word and
+the corresponding target suffix, both chosen at the reference
+prefix. In either case the chosen pair $u,w$ satisfies
+\begin{equation}\label{ref}
+    F_k f_u X\subset g_wY,\qquad
+    \beta_w=\beta_{k,k'},\qquad
+    \norm{V_w-V_{k,k'}}\le\eta .
+\end{equation}
+For a gap these are the reference words and there is no rotation error.
+
+Let $S$ be any subset of the selected end times and make exactly
+those substitutions. For segment boundaries $e\le k$, write
+$\widehat f_{e,k}$ for the composition of the chosen source maps
+between them and $\widehat V_{e,k}$ for the ordered product of the
+chosen target orthogonal parts. Both are the identity when $e=k$.
+Starting at $F_{i_0}$, apply the operation $G\mapsto g_w^{-1}G f_u$
+for each segment in order. The result at boundary $k$ is $F_k+Z_k$
+where
+\begin{equation}\label{errors}
+      Z_k=\sum_{\substack{e\in S\\ e\le k}}
+            \beta_{e,k}^{-1}\widehat V_{e,k}^{-1}
+                  \big(d_e\circ\widehat f_{e,k}\big).
+\end{equation}
+Indeed the operation on $F_k$ alone gives $F_{k'}$, with $d_{k'}$
+added precisely when $k'\in S$. The incoming error contributes
+$\beta_w^{-1} V_w^{-1}(Z_k\circ f_u)$. This proves \eqref{errors}
+by induction, without commuting any matrices.
+
+We next prove that $(F_k+Z_k)X\subset Y$ at every boundary. This
+holds initially. Since $\widehat f_{e,k}X\subset X$ and the target
+ratios did not change, \eqref{errors} gives
+\begin{equation}\label{errorbound}
+ \norm{Z_k}_X\le\beta_{k,T}
+       \sum_{\substack{e\in S\\e\le k}}\frac{\norm{d_e}_X}{\beta_{e,T}}
+       \le \beta_{k,T} M\rho^{-1}\alpha^h
+       <\Delta\beta_{k,T}.
+\end{equation}
+For the next chosen words $u,w$ the induction hypothesis puts
+$(F_k+Z_k)f_u X$ in $Y$. By \eqref{ref} its points are within
+strictly less than $\Delta\beta_{k,T}\le\Delta\beta_w$ of $g_wY$.
+Every such point of $Y$ belongs to $g_wY$ by separation. This also
+holds for empty $w$. Applying $g_w^{-1}$ proves the induction step.
+
+\subsection{Controlling rotations and the evaluation point}
+
+For every selected end $e$ define a vector using the reference path,
+\[
+      z_e=\beta_{e,T}^{-1} V_{e,T}^{-1} d_e(x_e).
+\]
+Then $\lambda\alpha^h\le |z_e|\le\rho^{-1}\alpha^h$ by
+\eqref{avail} and \eqref{window}. We claim that for every subset $S$
+as above,
+\begin{equation}\label{partial}
+     \dist\left(F_T(x_0)+\sum_{e\in S}z_e,Y\right)
+                <\lambda\alpha^h/10 .
+\end{equation}
+In fact the first $g$ source symbols after $e$ are unchanged.
+Hence $\widehat f_{e,T}x_0$ and $x_e$ lie in the same source
+cylinder of diameter $\alpha^g\diam X$. The target rotations obey
+$\norm{\widehat V_{e,T}^{-1}-V_{e,T}^{-1}}\le M\eta$, by
+telescoping the products one whole segment at a time and using
+\eqref{ref}. Thus the term of \eqref{errors} for $e\in S$, evaluated
+at $k=T$ and $x_0$, differs from $z_e$ by at most
+\[
+ \frac{\norm{d_e}_X}{\beta_{e,T}}
+                \big(M\eta+C_1\diam X\,\alpha^g\big).
+\]
+Sum over $S$ and apply \eqref{window} and \eqref{small}. Since
+$(F_T+Z_T)(x_0)\in Y$, this gives \eqref{partial}.
+
+\topic{Contradiction}
+For one signed coordinate direction, at least $M/(2p)$ vectors
+$z_e$ have component at least $\lambda\alpha^h/\sqrt p$ in that
+direction. Use successive partial sums of these vectors, starting
+with zero. Equation~\eqref{partial} gives a chain in $Y$ with
+consecutive distances at most $(\rho^{-1}+\lambda/5)\alpha^h$ and
+endpoint distance at least
+\[
+           \left(\frac{\lambda M}{2p\sqrt p}-\frac{\lambda}{5}\right)
+                 \alpha^h .
+\]
+For any nonconstant finite chain in $Y$, let $w$ be the longest
+common prefix of the addresses of all points in the chain. Its
+diameter is at most $\beta_w\diam Y$, and some consecutive pair
+belongs to different children of $g_wY$, with distance at least
+$\beta_w\Delta$. Thus the ratio of endpoint distance to largest
+step is at most $\diam Y/\Delta$. Taking $M$ sufficiently large
+gives the contradiction and proves \eqref{binary-conclusion}.
+
+\section{Arbitrary source ratios}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix a source generator $f_i$ and let $x_i$ be its fixed point.
+This point belongs to $X$. The orbit of $x_i$ under all source
+words is dense in $X$, since it meets every cylinder. Choose a word
+$u$ with $F(f_u x_i)\ne F(x_i)$. For every sufficiently large $n$,
+consider the subsystem generated by
+\[
+                  f_i^n f_u,\qquad f_u f_i^n .
+\]
+Its attractor lies in $X$. The images of $X$ under the two maps
+shrink to $x_i$ and $f_u(x_i)$, respectively. Thus $F$ is nonconstant
+on the subsystem attractor for all large $n$. Both maps have ratio
+$\alpha_i^n\alpha_u$, so the binary case applies.
+
+Put $b_j=\log\beta_j$. For all large $n$ the number
+$n\log\alpha_i+\log\alpha_u$ is a nonnegative rational combination
+of the $b_j$. Subtract two consecutive relations. Both
+$\log\alpha_i$ and then $\log\alpha_u$ belong to the rational span
+of the $b_j$.
+
+Take coordinates in a basis of this span over $\Q$, writing
+$A_i,A_u,B_j\in\Q^r$ for these logarithms. Then
+$A_i+n^{-1}A_u$ lies in the nonnegative cone generated by the $B_j$.
+In each representation we can eliminate dependencies by moving the
+coefficients along a linear relation until one positive coefficient
+becomes zero and all remain nonnegative. Pass to a subsequence using
+the same linearly independent subfamily. The coordinates in that
+subfamily are continuous on its span, so $A_i$ has nonnegative
+coordinates there as well. These coordinates are rational by
+solving the linear system over $\Q$. Clearing denominators gives
+\eqref{arith}, with a nonempty word because $\alpha_i<1$.
+\end{proof}
+
+\section{Smooth intersections}
+
+The following application uses a rescaling argument related to the
+smooth-to-affine principle of Feng, Huang and Rao
+\cite[Theorem~1.1]{FHR}. We take derivatives along the affine hull
+of $X$. No lower bound on the least singular value is needed.
+
+Recall that $\dim_{\rm A}E$ is the infimum of $s\ge0$ for which,
+uniformly over balls of radius $R$ and $0<r<R\le 1$, the part of
+$E$ in the ball can be covered by $O((R/r)^s)$ balls of radius $r$.
+The source satisfies the open set condition if some bounded nonempty
+open set $O$ has $f_i O$ pairwise disjoint and contained in $O$.
+
+\begin{corollary}\label{smooth}
+Let $X$ be nonsingleton and $Y$ strongly separated. Suppose that
+for some $i\in I$ there is no equality $\alpha_i^m=\beta_v$ with
+$m\ge1$ and $v$ nonempty. For $F$ of class $C^1$ on a neighbourhood
+of $X$ in its affine hull and $a>0$, put
+\[
+            E_a=\{x\in X:F(x)\in Y,\ \norm{DF(x)}\ge a\}.
+\]
+Then $E_a$ has measure zero for every self-similar probability on
+$X$ with positive weights on all generators. If the source satisfies
+the open set condition, then
+\[
+                      \dim_{\rm A} E_a < \dim_{\rm H} X .
+\]
+\end{corollary}
+\begin{proof}
+There are integers $n_0,k\ge1$ such that for every source word
+$u$ of length at least $n_0$ some word $w$ of length $k$ satisfies
+$f_{uw}X\cap E_a=\varnothing$. Otherwise there are words $u_n$
+of lengths at least $n$ for which every depth-$n$ descendant
+meets $E_a$. Choose a point of $E_a$ in each such descendant and
+pull them back by $f_{u_n}^{-1}$ to a set $D_n\subset X$. Then
+$\sup_{x\in X}\dist(x,D_n)\to0$.
+
+Put $r_n=\alpha_{u_n}$. The images $Ff_{u_n}D_n$ have diameter at
+most $C' r_n$ for a fixed $C'$, by a uniform derivative bound near
+$X$. If $Y$ is nonsingleton, stop its cylinders at $C''r_n$ with
+$C''\Delta>C'$ as in Section~\ref{binary}. The images lie in one
+cylinder $g_{v_n}Y$ with $\beta_{v_n}$ comparable to $r_n$. For a
+singleton $Y$ take instead a homothety about that point of ratio
+$r_n$ in place of $g_{v_n}$.
+
+Choose $z_n\in D_n$. The first-order affine approximations at $z_n$
+of $g_{v_n}^{-1} F f_{u_n}$ differ from these maps by $o(1)$
+uniformly on $X$. Indeed the Taylor remainder before normalization
+is bounded by $r_n\diam X$ times the modulus of continuity of the
+derivative at $r_n\diam X$. The linear parts have norms bounded
+above and bounded away from zero, by the ratio comparison and
+$f_{u_n}z_n\in E_a$. Their values at $z_n$ belong to $Y$, so the
+translations are bounded. A subsequence converges uniformly on
+$X$ to a nonconstant affine map. This map takes $X$ into $Y$ by
+the density of the $D_n$ and compactness of $Y$, contradicting
+Theorem~\ref{main}. This proves the missing descendant assertion.
+
+Under a Bernoulli law with least letter weight $p_*>0$, the
+conditional probability of surviving each further $k$ symbols is
+at most $1-p_*^k$ once the prefix has length $n_0$. This proves
+the measure claim, including for sources with overlaps.
+
+Under the open set condition write $s=\dim_{\rm H}X$, so
+$\sum_i\alpha_i^s=1$ by the self-similar dimension formula
+\cite{Hutchinson}. Choose $0<s'<s$ so close to $s$ that
+$\sum_{w\in W}\alpha_w^{s'}\le1$ for every proper subset $W$
+of the words of length $k$. Below any cylinder of level at least
+$n_0$ and ratio $R'$ meeting $E_a$, retain only descendants
+meeting $E_a$, in steps of $k$ symbols. For $0<r<R'$ stop at
+ratio at most $r$. The sum of the $s'$-powers of the stopped
+ratios is at most $(R')^{s'}$. Each stopped ratio exceeds
+$(\min_i\alpha_i)^k r$, giving $O((R'/r)^{s'})$ stopped cylinders.
+
+For small $R$, a ball of radius $R$ meets only boundedly many
+cylinders stopped at ratio $R$. Indeed the images of a fixed ball
+in $O$ under these incomparable words are disjoint balls of radii
+comparable to $R$ in a bounded enlargement of the original ball.
+The packing can be made in the original ambient space. Each
+stopped parent has ratio $R'\le R$ and level at least $n_0$ when
+$R$ is small. Apply the preceding bound when $r<R'$ and use
+a bounded cover otherwise. Each cylinder of ratio at most $r$
+requires only boundedly many balls of radius $r$. Larger $R$
+are covered by increasing the constant, using a fixed finite cover
+of $X$ at a small scale. This proves $\dim_{\rm A}E_a\le s'$.
+\end{proof}
+
+In particular, let $X,Y$ be strongly separated nonsingleton sets
+of the same ambient dimension and let $F$ be a $C^1$ diffeomorphism
+between neighbourhoods of $X$ and $F(X)$. If no nonempty source and
+target words have the same ratio, then
+\[
+        \dim_{\rm A}(F(X)\cap Y)
+             <\min\{\dim_{\rm H}X,\dim_{\rm H}Y\}.
+\]
+Apply Corollary~\ref{smooth} in both directions, using compactness
+and bi-Lipschitz invariance. For the inverse it suffices to work
+near the compact intersection, since the proof only uses
+neighbourhoods of points of $E_a$.
+
+\begin{thebibliography}{9}
+
+\bibitem{AHW} A. Algom, M. Hochman and M. Wu.
+\href{https://arxiv.org/abs/2410.19648}{New results on embeddings
+of self-similar sets via renormalization}.
+arXiv:2410.19648 (2024).
+
+\bibitem{FHR} D.-J. Feng, W. Huang and H. Rao.
+\href{https://doi.org/10.1016/j.matpur.2014.03.003}{Affine embeddings
+and intersections of Cantor sets}.
+J. Math. Pures Appl. \textbf{102} (2014), 1062--1079.
+\href{https://arxiv.org/abs/1406.5318}{arXiv:1406.5318}.
+
+\bibitem{Hutchinson} J. E. Hutchinson.
+\href{https://doi.org/10.1512/iumj.1981.30.30055}{Fractals and
+self similarity}. Indiana Univ. Math. J. \textbf{30} (1981), 713--747.
+
+\bibitem{KK} S. Kittle and C. Kogler.
+\href{https://arxiv.org/abs/2610.10511}{The exact overlaps conjecture
+for self-similar measures on the real line}.
+arXiv:2610.10511 (2026).
+\end{thebibliography}
+
+\noindent{\footnotesize Preprint generated by OpenAI Codex under
+Mack Grenfell's direction. The arguments have had AI checks.
+No human verification or peer review is claimed.}
+\end{document}
